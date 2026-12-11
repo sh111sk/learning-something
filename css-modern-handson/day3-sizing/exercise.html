@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day3: サイズ・スタッキング演習</title>
+<!--
+  課題(下の「TODO」を埋める。メディアクエリは使わない):
+  1. .page : 幅は最大 70rem、左右中央、画面が狭いときは左右に 1rem の余白
+  2. h1   : 文字サイズは画面幅に応じて 1.5rem 〜 3rem で変化(clamp)
+  3. .thumb : 16:9 を維持。画像は歪めずに枠を覆う(object-fit)
+  4. .tag : テキストに応じた幅(固定幅禁止)、左右 padding は 0.75em(em基準)
+  5. ヘッダー(.site-header)を、スクロールしても上に張り付かせる(sticky)
+     → いまは張り付かない。DevTools で「なぜ?」を調べて直す(Day1の手順で)
+  6. .toast : 画面右下から 1rem の位置に固定(logical property を使って書く)
+-->
+<style>
+  /* TODO: ボックスサイズの考え方をここで統一する(1行) */
+
+  body { font: 1rem/1.6 system-ui, sans-serif; margin: 0; }
+  .wrapper { overflow: hidden; }  /* ← 犯人はこのあたり? */
+
+  .site-header { background: #111; color: #fff; padding: .75rem 1rem; }
+
+  .page { /* TODO 1 */ }
+  h1 { /* TODO 2 */ }
+  .thumb { /* TODO 3 */ background: #ddd; }
+  .thumb img { /* TODO 3 */ }
+  .tag { /* TODO 4 */ background: #fde68a; border-radius: 999px; }
+  .toast { /* TODO 6 */ background: #111; color: #fff; padding: .75rem 1rem; border-radius: 8px; }
+  p { margin-block: 1rem; }
+</style>
+
+<div class="wrapper">
+  <header class="site-header">サイトヘッダー(スクロールしても上に残したい)</header>
+  <main class="page">
+    <h1>流れるタイトル</h1>
+    <p><span class="tag">短い</span> <span class="tag">ちょっと長めのタグ</span></p>
+    <div class="thumb"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%2393c5fd'/%3E%3Ccircle cx='200' cy='200' r='120' fill='%232563eb'/%3E%3C/svg%3E" alt=""></div>
+    <p>本文。スクロールを発生させるためのダミーです。</p>
+    <p style="height: 150vh">長い段落(150vh)。</p>
+  </main>
+</div>
+<div class="toast">保存しました</div>

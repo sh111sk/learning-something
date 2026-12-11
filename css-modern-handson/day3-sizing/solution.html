@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day3: 解答例</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body { font: 1rem/1.6 system-ui, sans-serif; margin: 0; }
+
+  /* 5. 原因: sticky は「最も近いスクロール可能な祖先」基準。
+        overflow:hidden の祖先があると、そこが基準(スクロールしない)になり張り付かない。
+        対策1: overflow を外す  対策2: どうしても必要なら overflow: clip (スクロールコンテナを作らない) */
+  .wrapper { overflow: clip; }
+
+  .site-header { position: sticky; inset-block-start: 0; background: #111; color: #fff; padding: .75rem 1rem; }
+
+  /* 1 */
+  .page { max-inline-size: 70rem; margin-inline: auto; padding-inline: 1rem; }
+  /* 2 */
+  h1 { font-size: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
+  /* 3 */
+  .thumb { aspect-ratio: 16 / 9; background: #ddd; overflow: hidden; }
+  .thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  /* 4 */
+  .tag { display: inline-block; padding: .1em .75em; background: #fde68a; border-radius: 999px; }
+  /* 6 */
+  .toast { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem;
+           background: #111; color: #fff; padding: .75rem 1rem; border-radius: 8px; }
+  p { margin-block: 1rem; }
+</style>
+
+<div class="wrapper">
+  <header class="site-header">サイトヘッダー(スクロールしても上に残したい)</header>
+  <main class="page">
+    <h1>流れるタイトル</h1>
+    <p><span class="tag">短い</span> <span class="tag">ちょっと長めのタグ</span></p>
+    <div class="thumb"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%2393c5fd'/%3E%3Ccircle cx='200' cy='200' r='120' fill='%232563eb'/%3E%3C/svg%3E" alt=""></div>
+    <p>本文。スクロールを発生させるためのダミーです。</p>
+    <p style="height: 150vh">長い段落(150vh)。</p>
+  </main>
+</div>
+<div class="toast">保存しました</div>

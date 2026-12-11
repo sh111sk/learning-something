@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day6: 壊れたダッシュボード</title>
+<!--
+  このダッシュボードには、8個のバグがあります。
+  下の「症状」を、DevTools で原因を特定し、最小の修正で直してください。
+  (原因を書き留めてから直す。答えは README にあります)
+
+  症状:
+   1. ヘッダーがスクロールしても上に残らない
+   2. ブラウザを狭めると、売上表のカードが画面の右へ突き抜けて切れる(表はスクロールもできない)
+   3. ユーザーのアバターが、名前が長いと細く潰れる
+   4. カードの「⋯」メニューを開くと、カードの外側が切れて見える
+   5. 「設定」ボタンを押すと出るモーダルが、ヘッダーの下に潜る
+   6. 「保存」ボタンの文字が、ボタンの枠(高さ)からはみ出す
+   7. ウィンドウが十分に高くても、ページ全体に縦スクロールバーが出る
+   8. 長いメールアドレスが、カードの右端で途中までしか見えない
+  (ヒント: 1 と 2 は、片方を直すと別の見え方になることがあります。)
+-->
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; background: #f3f4f6; }
+
+  .app { min-height: 100vh; overflow-x: hidden; display: grid; grid-template-columns: 12rem 1fr; grid-template-rows: auto 1fr; }
+
+  .site-header { grid-column: 1 / -1; position: sticky; top: 0; z-index: 10; background: #111; color: #fff;
+                 padding: .75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .site-header button { padding: 0 .75rem; height: 2rem; }
+
+  .side { background: #e5e7eb; padding: 1rem; }
+
+  .main { position: relative; z-index: 0; padding: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
+
+  .card { background: #fff; border-radius: 12px; padding: 1rem; position: relative; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+  .card h3 { margin: 0 0 .5rem; }
+
+  .user { display: flex; gap: .75rem; align-items: center; }
+  .avatar { width: 3rem; height: 3rem; border-radius: 50%; background: #60a5fa; }
+
+  .menu-btn { position: absolute; top: .5rem; right: .5rem; }
+  .menu { position: absolute; top: 2.5rem; right: .5rem; width: 10rem; background: #fff; border: 1px solid #ccc;
+          border-radius: 8px; padding: .5rem; box-shadow: 0 4px 12px rgb(0 0 0 / .2); }
+
+  table { border-collapse: collapse; white-space: nowrap; }
+  td, th { border: 1px solid #ddd; padding: .4rem .75rem; }
+
+  .save { height: 2rem; padding: 0 1rem; font-size: 1.5rem; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 100; place-items: center; }
+  .modal-backdrop:not([hidden]) { display: grid; }
+  .modal { background: #fff; padding: 1.5rem; border-radius: 12px; }
+</style>
+
+<div class="app">
+  <header class="site-header">
+    <strong>Dashboard</strong>
+    <button id="settings">設定</button>
+  </header>
+
+  <nav class="side">Nav</nav>
+
+  <main class="main">
+    <div class="grid">
+      <section class="card">
+        <h3>ユーザー</h3>
+        <div class="user">
+          <div class="avatar"></div>
+          <div>とてもとてもとてもとてもとてもとても長い名前のユーザーさん</div>
+        </div>
+        <p>メール: <span>averyveryveryverylongemailaddress.that.never.wraps@example-company-name.co.jp</span></p>
+      </section>
+
+      <section class="card">
+        <h3>メニュー</h3>
+        <button class="menu-btn" onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden">⋯</button>
+        <div class="menu" hidden>項目A<br>項目B<br>項目C</div>
+        <p>⋯を押すと、メニューが出ます。</p>
+      </section>
+
+      <section class="card">
+        <h3>フォーム</h3>
+        <button class="save">保存</button>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1rem">
+      <h3>売上表</h3>
+      <div>
+        <table>
+          <tr><th>商品</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr>
+          <tr><td>りんご</td><td>1,200</td><td>1,300</td><td>1,100</td><td>1,500</td><td>1,600</td><td>1,400</td><td>1,200</td><td>1,300</td><td>1,100</td><td>1,500</td><td>1,600</td><td>1,400</td></tr>
+        </table>
+      </div>
+    </section>
+    <section class="card" style="margin-top:1rem; min-height:60vh"><h3>ログ</h3><p>スクロール確認用の領域です。</p></section>
+    <div class="modal-backdrop" hidden id="modal"><div class="modal">モーダル<br><button onclick="modal.hidden = true">閉じる</button></div></div>
+  </main>
+</div>
+
+<script>
+  settings.onclick = () => modal.hidden = false;
+</script>

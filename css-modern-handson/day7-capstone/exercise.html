@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day7: 総合課題 - 分析ダッシュボード</title>
+<!--
+  課題: このマークアップに CSS を書いて、下の仕様のレイアウトにする。
+  マークアップ(HTML)は変更しない。ラッパー div を足さない。
+
+  仕様:
+  1. 全体: header(上)/ nav(左 13rem)/ main(残り)/ footer(下)。
+           内容が少なくても footer は画面下端。
+  2. 画面幅 48rem 未満: nav は header の下に横並びで出る(1列レイアウト)。
+           ★メディアクエリは、この切替の1回だけ使ってよい。
+  3. .stats: 列数が自動で増減する(最小 12rem)。狭い画面でも突き抜けない。
+  4. .panels: main の幅が 44rem 以上なら「.chart 2:.activity 1」の2列。未満は縦積み。
+           ★コンテナクエリを使う。
+  5. 表: 狭い画面では表だけが横スクロール。ページ全体は横スクロールしない。
+  6. @layer で reset → layout → components の順に整理する。!important 禁止。
+  7. 目標: CSS 全体で 70 行以内(コメント・空行除く)。
+
+  確認: 画面幅を 360px / 800px / 1400px で見る。
+        DevTools の Layout ペインで grid の線番号を出し、意図どおりか確認。
+-->
+<style>
+  body { font: 1rem/1.6 system-ui, sans-serif; background: #f3f4f6; color: #111; }
+  /* ここから書く */
+</style>
+
+<header><strong>Analytics</strong></header>
+<nav><a href="#">概要</a> <a href="#">注文</a> <a href="#">顧客</a> <a href="#">設定</a></nav>
+<main>
+  <section class="stats">
+    <article class="panel stat"><h2>売上</h2><p>¥1,240,000</p></article>
+    <article class="panel stat"><h2>注文数</h2><p>1,024</p></article>
+    <article class="panel stat"><h2>顧客</h2><p>312</p></article>
+    <article class="panel stat"><h2>返品率</h2><p>1.8%</p></article>
+  </section>
+
+  <section class="panels">
+    <article class="panel chart"><h2>推移</h2><p>(ここにグラフが入る想定)</p></article>
+    <article class="panel activity"><h2>最近の動き</h2><p>山田さんが注文しました。</p></article>
+  </section>
+
+  <section class="panel">
+    <h2>注文</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>注文ID</th><th>顧客</th><th>メール</th><th>金額</th><th>状態</th><th>日付</th><th>配送先</th></tr></thead>
+        <tbody>
+          <tr><td>#1001</td><td>山田</td><td>yamada.verylongemailaddress@example-company.co.jp</td><td>¥12,000</td><td>発送済</td><td>2026-12-01</td><td>東京都千代田区1-1-1</td></tr>
+          <tr><td>#1002</td><td>佐藤</td><td>sato@example.com</td><td>¥8,400</td><td>準備中</td><td>2026-12-02</td><td>大阪府大阪市2-2-2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>© Example</footer>

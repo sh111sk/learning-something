@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day4: 解答例</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font: 1rem/1.6 system-ui, sans-serif; margin: 0;
+    display: grid; min-block-size: 100dvh;
+    /* minmax(0, 1fr) が罠の回避。1fr は minmax(auto, 1fr) で、中身(pre)の最小幅より縮まない */
+    grid-template:
+      "header header" auto
+      "nav    main"   1fr
+      "footer footer" auto
+      / 12rem minmax(0, 1fr);
+  }
+  header { grid-area: header; }
+  nav    { grid-area: nav; }
+  main   { grid-area: main; }
+  footer { grid-area: footer; }
+  header, nav, main, footer { padding: 1rem; }
+  header { background: #111; color: #fff; }
+  nav    { background: #e5e7eb; }
+  main   { background: #f9fafb; }
+  footer { background: #374151; color: #fff; }
+  pre { overflow: auto; }
+
+  /* Part B */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); column-gap: 1rem; }
+  .card  { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-block-end: 1rem;
+           display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: .5rem; }
+  .card h3 { margin: 0; }
+  .card p  { margin: 0; }
+  .card button { align-self: end; justify-self: start; }
+
+  /* Part C */
+  .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; border: 1px solid #ccc; padding: .5rem; }
+  .toolbar button:nth-child(2) { margin-inline-start: auto; }
+  .media   { display: flex; gap: .75rem; border: 1px solid #ccc; padding: .5rem; width: min(18rem, 100%); }
+  .media > p { min-inline-size: 0; overflow-wrap: anywhere; }
+  .icon    { flex: none; width: 3rem; height: 3rem; background: #2563eb; border-radius: 8px; }
+</style>
+
+<header>Header</header>
+<nav>Nav</nav>
+<main>
+  <h2>Part A</h2>
+  <pre>この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。</pre>
+
+  <h2>Part B</h2>
+  <div class="cards">
+    <article class="card"><h3>短い</h3><p>短い本文。</p><button>開く</button></article>
+    <article class="card"><h3>タイトルが長くて二行になるカード</h3><p>本文もそれなりに長くて、複数行にまたがってしまうような内容です。</p><button>開く</button></article>
+    <article class="card"><h3>普通</h3><p>普通くらいの長さの本文です。</p><button>開く</button></article>
+    <article class="card"><h3>もう一枚</h3><p>本文。</p><button>開く</button></article>
+  </div>
+
+  <h2>Part C</h2>
+  <div class="toolbar"><button>戻る</button><button>保存</button><button>削除</button></div>
+  <p></p>
+  <div class="media"><div class="icon"></div><p style="margin:0">https://example.com/averyveryveryveryverylongurlthatneverbreaks</p></div>
+</main>
+<footer>Footer</footer>

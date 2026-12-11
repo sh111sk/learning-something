@@ -9,3 +9,4 @@ The repository where claude create some crush course for learning.
 | [Gradle Kotlin DSL ハンズオン](./gradle-kotlin-dsl-handson/README.md) | Kotlin + Ktor 開発者向けに、Gradle Kotlin DSL(`build.gradle.kts`)を体系的に学ぶコース | 完了 (2026-08-08) |
 | [ANSI/VT100 エスケープシーケンス Lab (Go)](./ansi-vt100-lab/README.md) | Go でエスケープシーケンスを実装しながら、ターミナル制御の仕組みを理解する学習用プロジェクト | 完了 (2026-07-29) |
 | [Haskell JSON Parser 自作ブートキャンプ](./haskell-json-parser/README.md) | Haskell で JSON パーサをゼロから実装しながら、Functor/Applicative/Monad/Alternative とパーサコンビネータを学ぶコース | 実施中 |
+| [モダンCSS ハンズオン(7日間)](./css-modern-handson/README.md) | DevToolsでのデバッグ手法の体系化と、Chromium前提のモダンCSS(`@layer`、Grid/subgrid、コンテナクエリ、`:has()`)で込み入ったレイアウトをシンプルに書けるようになる1週間コース | 実施中 |

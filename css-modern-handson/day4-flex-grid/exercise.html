@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day4: Flex / Grid 演習</title>
+<!--
+  Part A: アプリシェル
+    下のマークアップは、余計なラッパーなしの <header><nav><main><footer> です。
+    grid-template-areas を使って次のレイアウトにする(JS/メディアクエリ禁止):
+        header header
+        nav    main
+        footer footer
+    ・左の nav 幅は 12rem 固定、main は残り全部
+    ・画面が低くても footer は下端(コンテンツが少ないとき)
+    ・main に幅の広い <pre> を入れても、ページ全体が横スクロールしない(←罠あり)
+
+  Part B: カードグリッド
+    ・列数は画面幅に応じて自動(最小 14rem、メディアクエリ禁止)
+    ・カードの内容量が違っても、「タイトル」「本文」「ボタン」の高さが行内で揃う(subgrid)
+
+  Part C: flex の小技
+    ・.toolbar: 左に「戻る」、右端に「保存」「削除」(間に margin-inline-start: auto を使う)
+    ・.media  : 左のアイコン(縮めない)と、右の本文(長い単語でもはみ出さない)
+-->
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font: 1rem/1.6 system-ui, sans-serif; margin: 0; /* TODO A */ }
+  header, nav, main, footer { padding: 1rem; }
+  header { background: #111; color: #fff; }
+  nav    { background: #e5e7eb; }
+  main   { background: #f9fafb; }
+  footer { background: #374151; color: #fff; }
+
+  /* Part B */
+  .cards { /* TODO B */ }
+  .card  { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; /* TODO B */ }
+  .card h3 { margin: 0; }
+  .card p  { margin: 0; }
+
+  /* Part C */
+  .toolbar { /* TODO C */ border: 1px solid #ccc; padding: .5rem; }
+  .media   { /* TODO C */ border: 1px solid #ccc; padding: .5rem; width: min(18rem, 100%); }
+  .icon    { width: 3rem; height: 3rem; background: #2563eb; border-radius: 8px; }
+</style>
+
+<header>Header</header>
+<nav>Nav</nav>
+<main>
+  <h2>Part A</h2>
+  <pre>この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。この行は非常に長い行です。</pre>
+
+  <h2>Part B</h2>
+  <div class="cards">
+    <article class="card"><h3>短い</h3><p>短い本文。</p><button>開く</button></article>
+    <article class="card"><h3>タイトルが長くて二行になるカード</h3><p>本文もそれなりに長くて、複数行にまたがってしまうような内容です。</p><button>開く</button></article>
+    <article class="card"><h3>普通</h3><p>普通くらいの長さの本文です。</p><button>開く</button></article>
+    <article class="card"><h3>もう一枚</h3><p>本文。</p><button>開く</button></article>
+  </div>
+
+  <h2>Part C</h2>
+  <div class="toolbar"><button>戻る</button><button>保存</button><button>削除</button></div>
+  <p></p>
+  <div class="media"><div class="icon"></div><p style="margin:0">https://example.com/averyveryveryveryverylongurlthatneverbreaks</p></div>
+</main>
+<footer>Footer</footer>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>Day2: 詳細度戦争を @layer で終わらせる</title>
+<!--
+  課題: 下の CSS から `!important` と `#app` を全部なくして、
+  下記「期待する見た目」を満たすようにリファクタしてください。
+
+  期待する見た目:
+    ・通常ボタン(.btn)            : 青  #2563eb
+    ・.card の中の .btn           : 緑  #0f766e
+    ・.btn-danger(.card内でも)    : 赤  #dc2626   ← .card 内でも赤が勝つこと
+    ・.btn-ghost                  : 背景透明、文字色 青 #2563eb、枠線 青
+  注意: 見た目は今も期待どおり。「見た目を変えずに、構造を直す」リファクタ課題です。
+  ヒント: @layer の順序を宣言し、「ライブラリ」と「アプリ」を別レイヤーに分ける。
+-->
+<style>
+  body { font: 16px/1.6 system-ui, sans-serif; margin: 2rem; }
+  .row { display: flex; gap: .75rem; margin-bottom: 1.5rem; align-items: center; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
+
+  /* ---- 外部ライブラリ想定(書き換え不可のつもり。ただしレイヤーで包むのはOK) ---- */
+  .btn { padding: .5rem 1rem; border: 2px solid transparent; border-radius: 6px;
+         background: #2563eb; color: #fff; font-size: 1rem; }
+  .card .btn { background: #0f766e; }
+
+  /* ---- アプリ側のコード(ここを直す) ---- */
+  #app .btn-danger { background: #dc2626 !important; }
+  #app .card .btn-danger { background: #dc2626 !important; }
+  #app .btn-ghost { background: transparent !important; color: #2563eb !important; border-color: #2563eb !important; }
+  #app .card .btn-ghost { background: transparent !important; }
+</style>
+
+<div id="app">
+  <div class="row">
+    <button class="btn">通常</button>
+    <button class="btn btn-danger">危険</button>
+    <button class="btn btn-ghost">ゴースト</button>
+  </div>
+  <div class="card">
+    <p>.card の中</p>
+    <div class="row">
+      <button class="btn">通常(緑になる)</button>
+      <button class="btn btn-danger">危険(赤のまま)</button>
+      <button class="btn btn-ghost">ゴースト(透明のまま)</button>
+    </div>
+  </div>
+</div>

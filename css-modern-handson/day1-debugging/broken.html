@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>Day1: 壊れたCSSを直す</title>
+<!--
+  各ケースの「期待」と実際の見た目が違います。
+  このファイルを直接編集せず、まず DevTools で原因を特定してから直してください。
+  ケースごとに <style> を分けてあるので、直す場所は各ケースの <style> 内です。
+-->
+<style>
+  body { font: 16px/1.6 system-ui, sans-serif; margin: 2rem; max-width: 760px; }
+  .case { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+  .case > h2 { margin: 0; font-size: 1rem; }
+  .case > .expect { margin: 0 0 1rem; color: #555; font-size: .9rem; }
+</style>
+
+<h1>Day1: 壊れたCSS 7件</h1>
+
+<!-- Case 1 -->
+<section class="case" id="c1">
+  <h2>Case 1</h2>
+  <p class="expect">期待: 「重要」の文字が赤(crimson)になる</p>
+  <style>
+    #c1 p { color: gray; }
+    .alert { color: crimson; }
+  </style>
+  <p class="alert">重要: この文字は赤になるはず</p>
+</section>
+
+<!-- Case 2 -->
+<section class="case">
+  <h2>Case 2</h2>
+  <p class="expect">期待: バッジが 80×30px の青い四角になる</p>
+  <style>
+    .badge { width: 80px; height: 30px; background: #2563eb; color: #fff; }
+  </style>
+  <span class="badge">NEW</span>
+</section>
+
+<!-- Case 3 -->
+<section class="case">
+  <h2>Case 3</h2>
+  <p class="expect">期待: 赤い箱(A)が、青い箱(B)の「上」に重なる</p>
+  <style>
+    .a { z-index: 10; width: 120px; height: 80px; background: tomato; }
+    .b { position: relative; width: 120px; height: 80px; margin: -40px 0 0 60px; background: skyblue; }
+  </style>
+  <div class="a">A (z-index:10)</div>
+  <div class="b">B</div>
+</section>
+
+<!-- Case 4 -->
+<section class="case">
+  <h2>Case 4</h2>
+  <p class="expect">期待: 長いタイトルが「…」で省略され、右の「開く」ボタンが枠内に収まる</p>
+  <style>
+    .row { display: flex; gap: 8px; width: 300px; border: 1px solid #999; padding: 4px; }
+    .main { flex: 1; }
+    .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+  <div class="row">
+    <div class="main"><div class="title">とても長いタイトルとても長いタイトルとても長いタイトル</div></div>
+    <button>開く</button>
+  </div>
+</section>
+
+<!-- Case 5 -->
+<section class="case">
+  <h2>Case 5</h2>
+  <p class="expect">期待: 緑の子要素が、親(高さ最低150px)の枠いっぱいに広がる</p>
+  <style>
+    .parent { min-height: 150px; border: 2px dashed #333; }
+    .child { height: 100%; background: #86efac; }
+  </style>
+  <div class="parent"><div class="child">child (height:100%)</div></div>
+</section>
+
+<!-- Case 6 -->
+<section class="case">
+  <h2>Case 6</h2>
+  <p class="expect">期待: 金色の背景、上下左右12pxの余白、中身が中央寄せ(横)</p>
+  <style>
+    .box { display: flex; backgrond: gold; padding: 12px 12 px; justify-content: middle; width: 300px; border: 1px solid #999; }
+  </style>
+  <div class="box"><span>中央に来るはず</span></div>
+</section>
+
+<!-- Case 7 -->
+<section class="case">
+  <h2>Case 7</h2>
+  <p class="expect">期待: 薄青の帯の「内側」の上に40pxの余白があり、見出しが帯の中に下がって見える</p>
+  <style>
+    .hero { background: #dbeafe; }
+    .hero h3 { margin: 40px 0 0; }
+  </style>
+  <div class="hero"><h3>見出し</h3></div>
+</section>
